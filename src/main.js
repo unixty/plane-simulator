@@ -514,6 +514,26 @@ SPACE - Fire`;
         this.airplane.roll = 0;
         this.airplane.heading = Math.PI; // Face city
         
+        // Remove all buildings
+        this.buildings.forEach(building => {
+            this.scene.remove(building.mesh);
+        });
+        this.buildings = [];
+
+        // Remove all trees (they're direct children of the scene)
+        this.scene.children = this.scene.children.filter(child => {
+            // Keep everything that's not a tree (trees are Groups with 2 children)
+            if (child instanceof THREE.Group && child.children.length === 2) {
+                this.scene.remove(child);
+                return false;
+            }
+            return true;
+        });
+
+        // Recreate city and forest
+        this.createCity();
+        this.createForest();
+
         // Reset enemies and UFOs
         this.enemies.forEach(enemy => this.scene.remove(enemy.mesh));
         this.enemies = [];
@@ -1003,4 +1023,4 @@ SPACE - Fire`;
 }
 
 // Start the simulator
-const simulator = new PlaneSimulator(); 
+const simulator = new PlaneSimulator();
