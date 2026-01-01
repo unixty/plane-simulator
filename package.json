@@ -19,6 +19,6 @@
   "homepage": "https://github.com/petergyang/plane-simulator#readme",
   "description": "",
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^4.22.1"
   }
 }
